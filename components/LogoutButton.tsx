@@ -11,7 +11,7 @@ export default function LogoutButton() {
         router.push("/");
         router.refresh();
       }}
-      className="rounded-lg border border-blue-300 px-3 py-1.5 text-sm text-blue-100 hover:bg-blue-900"
+      className="text-sm text-neutral-500 transition-colors hover:text-neutral-900"
     >
       Logga ut
     </button>

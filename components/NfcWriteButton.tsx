@@ -22,7 +22,7 @@ export default function NfcWriteButton({ tagId }: { tagId: string }) {
       setStatus("Håll NFC-taggen mot telefonen…");
       const url = `${window.location.origin}/b/${tagId}`;
       await new NDEF().write({ records: [{ recordType: "url", data: url }] });
-      setStatus("✓ Taggen är skriven! Skanna den för att öppna båtens servicebok.");
+      setStatus("Taggen är skriven. Skanna den för att öppna båtens servicebok.");
     } catch (err) {
       setStatus(`Det gick inte att skriva taggen: ${String(err)}`);
     }
@@ -31,9 +31,9 @@ export default function NfcWriteButton({ tagId }: { tagId: string }) {
   return (
     <div>
       <button onClick={writeTag} className="btn-secondary">
-        📡 Skriv NFC-tagg
+        Skriv NFC-tagg
       </button>
-      {status && <p className="mt-2 text-sm text-slate-600">{status}</p>}
+      {status && <p className="mt-2 text-sm text-neutral-600">{status}</p>}
     </div>
   );
 }

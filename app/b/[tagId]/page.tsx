@@ -31,52 +31,55 @@ export default function PublicBoatPage({
   const check = verifyChain(boat.id);
 
   return (
-    <div className="space-y-8">
-      <div className="card bg-gradient-to-br from-blue-950 to-blue-800 text-white">
-        <p className="text-sm uppercase tracking-wide text-blue-200">
-          Digital servicebok
-        </p>
-        <h1 className="mt-1 text-3xl font-bold">⛵ {boat.name}</h1>
-        <p className="mt-2 text-blue-100">
+    <div className="mx-auto max-w-3xl space-y-12">
+      <div>
+        <p className="eyebrow">Digital servicebok</p>
+        <h1 className="mt-3 text-4xl font-semibold tracking-tight">
+          {boat.name}
+        </h1>
+        <p className="mt-2 text-neutral-500">
           {boat.model}
-          {boat.year ? ` (${boat.year})` : ""} ·{" "}
+          {boat.year ? ` · ${boat.year}` : ""} ·{" "}
           {boat.engine_type === "inombordare" ? "Inombordare" : "Utombordare"} ·{" "}
           {boat.engine_model}
         </p>
-        <div className="mt-4 flex flex-wrap items-center gap-3">
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
           {check.intact ? (
-            <span className="rounded-full bg-green-500/20 px-3 py-1 text-sm font-semibold text-green-200">
-              ✓ Historik intakt – ej manipulerad
+            <span className="flex items-center gap-2 font-medium text-emerald-700">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
+              Historik intakt
             </span>
           ) : (
-            <span className="rounded-full bg-red-500/20 px-3 py-1 text-sm font-semibold text-red-200">
-              ⚠ Varning: historiken klarar inte verifiering
+            <span className="flex items-center gap-2 font-medium text-red-600">
+              <span className="h-1.5 w-1.5 rounded-full bg-red-600" />
+              Historiken klarar inte verifiering
             </span>
           )}
-          <span className="text-sm text-blue-200">
+          <span className="text-neutral-400">
             {check.totalEntries} poster · {check.verifiedEntries} verifierade
           </span>
           <Link
             href={`/verifiera?tag=${boat.tag_id}`}
-            className="text-sm text-blue-200 underline"
+            className="text-neutral-900 underline underline-offset-4"
           >
-            Fullständig verifiering →
+            Fullständig verifiering
           </Link>
         </div>
       </div>
 
       <Timeline entries={entries} />
 
-      <div className="card text-sm text-slate-600">
-        <p>
-          <strong>Är du verkstad?</strong>{" "}
-          <Link href="/foretag/logga-in" className="text-blue-800 underline">
-            Logga in
-          </Link>{" "}
-          för att lägga till en verifierad servicepost för denna båt (tag-ID{" "}
-          <span className="font-mono">{boat.tag_id}</span>).
-        </p>
-      </div>
+      <p className="text-sm text-neutral-500">
+        Är du verkstad?{" "}
+        <Link
+          href="/foretag/logga-in"
+          className="text-neutral-900 underline underline-offset-4"
+        >
+          Logga in
+        </Link>{" "}
+        för att lägga till en verifierad servicepost för denna båt (tag-ID{" "}
+        <span className="font-mono">{boat.tag_id}</span>).
+      </p>
     </div>
   );
 }

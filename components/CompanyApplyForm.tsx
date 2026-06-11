@@ -53,7 +53,7 @@ export default function CompanyApplyForm() {
         <input id="email" name="email" type="email" className="input" required />
       </div>
       {error && <p className="text-sm text-red-600">{error}</p>}
-      {success && <p className="text-sm text-green-700">{success}</p>}
+      {success && <p className="text-sm text-emerald-700">{success}</p>}
       <button className="btn-primary" disabled={busy}>
         {busy ? "Skickar…" : "Skicka ansökan"}
       </button>

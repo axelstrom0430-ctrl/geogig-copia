@@ -34,8 +34,8 @@ export default function BoatAdminPage({ params }: { params: { id: string } }) {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-bold">⛵ {boat.name}</h1>
-        <p className="mt-1 text-sm text-slate-600">
+        <h1 className="text-3xl font-semibold tracking-tight">{boat.name}</h1>
+        <p className="mt-1 text-sm text-neutral-600">
           {boat.model}
           {boat.year ? ` (${boat.year})` : ""} ·{" "}
           {boat.engine_type === "inombordare" ? "Inombordare" : "Utombordare"} ·{" "}
@@ -46,12 +46,12 @@ export default function BoatAdminPage({ params }: { params: { id: string } }) {
       <div className="grid gap-6 md:grid-cols-2">
         <div className="card">
           <h2 className="font-semibold">Båtens tagg</h2>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-neutral-600">
             Tag-ID: <span className="font-mono">{boat.tag_id}</span>
           </p>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-neutral-600">
             Publik sida:{" "}
-            <Link href={`/b/${boat.tag_id}`} className="text-blue-800 underline">
+            <Link href={`/b/${boat.tag_id}`} className="text-neutral-900 underline underline-offset-4">
               /b/{boat.tag_id}
             </Link>
           </p>
@@ -59,9 +59,9 @@ export default function BoatAdminPage({ params }: { params: { id: string } }) {
           <img
             src={`/api/qr/${boat.tag_id}`}
             alt={`QR-kod för ${boat.name}`}
-            className="mt-4 h-48 w-48 rounded-lg border border-slate-200"
+            className="mt-4 h-48 w-48 rounded-lg border border-neutral-200"
           />
-          <p className="mt-2 text-xs text-slate-500">
+          <p className="mt-2 text-xs text-neutral-500">
             Skriv ut QR-koden eller skriv en fysisk NFC-tagg nedan och fäst den
             på båten.
           </p>
@@ -72,7 +72,7 @@ export default function BoatAdminPage({ params }: { params: { id: string } }) {
 
         <div className="card">
           <h2 className="font-semibold">Lägg till ägarnotering</h2>
-          <p className="mb-4 mt-1 text-sm text-slate-600">
+          <p className="mb-4 mt-1 text-sm text-neutral-600">
             Egna noteringar märks som overifierade. Verifierad service läggs
             till av auktoriserade verkstäder.
           </p>
@@ -81,15 +81,19 @@ export default function BoatAdminPage({ params }: { params: { id: string } }) {
       </div>
 
       <div>
-        <div className="mb-4 flex items-center gap-3">
-          <h2 className="text-xl font-semibold">Servicehistorik</h2>
+        <div className="mb-6 flex items-baseline gap-4">
+          <h2 className="text-xl font-semibold tracking-tight">
+            Servicehistorik
+          </h2>
           {check.intact ? (
-            <span className="rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-semibold text-green-800">
-              Historik intakt ✓
+            <span className="flex items-center gap-2 text-sm font-medium text-emerald-700">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
+              Historik intakt
             </span>
           ) : (
-            <span className="rounded-full bg-red-100 px-2.5 py-0.5 text-xs font-semibold text-red-800">
-              ⚠ Kedjan är bruten
+            <span className="flex items-center gap-2 text-sm font-medium text-red-600">
+              <span className="h-1.5 w-1.5 rounded-full bg-red-600" />
+              Kedjan är bruten
             </span>
           )}
         </div>

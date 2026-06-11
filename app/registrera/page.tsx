@@ -35,8 +35,8 @@ export default function RegisterPage() {
 
   return (
     <div className="mx-auto max-w-md">
-      <h1 className="text-2xl font-bold">Skapa konto</h1>
-      <p className="mt-1 text-sm text-slate-600">
+      <h1 className="text-3xl font-semibold tracking-tight">Skapa konto</h1>
+      <p className="mt-1 text-sm text-neutral-600">
         Som båtägare kan du registrera dina båtar och föra servicebok.
       </p>
       <form onSubmit={onSubmit} className="card mt-6 space-y-4">
@@ -69,9 +69,9 @@ export default function RegisterPage() {
         <button className="btn-primary w-full" disabled={busy}>
           {busy ? "Skapar konto…" : "Skapa konto"}
         </button>
-        <p className="text-center text-sm text-slate-600">
+        <p className="text-center text-sm text-neutral-600">
           Har du redan ett konto?{" "}
-          <Link href="/logga-in" className="text-blue-800 underline">
+          <Link href="/logga-in" className="text-neutral-900 underline underline-offset-4">
             Logga in
           </Link>
         </p>

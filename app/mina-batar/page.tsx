@@ -17,8 +17,8 @@ export default function MyBoatsPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-bold">Mina båtar</h1>
-        <p className="mt-1 text-sm text-slate-600">
+        <h1 className="text-3xl font-semibold tracking-tight">Mina båtar</h1>
+        <p className="mt-1 text-sm text-neutral-600">
           Registrera dina båtar, skriv NFC-taggar och för servicebok.
         </p>
       </div>
@@ -26,16 +26,16 @@ export default function MyBoatsPage() {
       {boats.length > 0 && (
         <div className="grid gap-4 sm:grid-cols-2">
           {boats.map((b) => (
-            <Link key={b.id} href={`/batar/${b.id}`} className="card hover:border-blue-400">
-              <h2 className="font-semibold">⛵ {b.name}</h2>
-              <p className="mt-1 text-sm text-slate-600">
+            <Link key={b.id} href={`/batar/${b.id}`} className="card transition-colors hover:border-neutral-900">
+              <h2 className="font-semibold">{b.name}</h2>
+              <p className="mt-1 text-sm text-neutral-600">
                 {b.model}
                 {b.year ? ` (${b.year})` : ""}
               </p>
-              <p className="text-sm text-slate-600">
+              <p className="text-sm text-neutral-600">
                 {b.engine_type === "inombordare" ? "Inombordare" : "Utombordare"} – {b.engine_model}
               </p>
-              <p className="mt-2 font-mono text-xs text-slate-400">
+              <p className="mt-2 font-mono text-xs text-neutral-400">
                 Tagg: {b.tag_id}
               </p>
             </Link>

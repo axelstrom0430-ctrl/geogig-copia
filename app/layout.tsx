@@ -20,42 +20,64 @@ export default function RootLayout({
 
   return (
     <html lang="sv">
-      <body className="flex min-h-screen flex-col antialiased">
-        <header className="bg-blue-950 text-white">
-          <nav className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-4">
-            <Link href="/" className="mr-auto text-xl font-bold tracking-tight">
-              ⚓ SeaLog
+      <body className="flex min-h-screen flex-col">
+        <header className="sticky top-0 z-10 border-b border-neutral-200 bg-white/80 backdrop-blur-md">
+          <nav className="mx-auto flex h-16 max-w-6xl items-center gap-8 px-6">
+            <Link
+              href="/"
+              className="mr-auto text-lg font-semibold tracking-tight"
+            >
+              SeaLog
             </Link>
-            <Link href="/verifiera" className="text-sm hover:underline">
-              Verifiera historik
+            <Link
+              href="/verifiera"
+              className="hidden text-sm text-neutral-500 transition-colors hover:text-neutral-900 sm:block"
+            >
+              Verifiera
             </Link>
-            <Link href="/foretag" className="text-sm hover:underline">
+            <Link
+              href="/foretag"
+              className="hidden text-sm text-neutral-500 transition-colors hover:text-neutral-900 sm:block"
+            >
               För företag
             </Link>
             {company ? (
               <>
-                <Link href="/foretag/panel" className="text-sm hover:underline">
+                <Link
+                  href="/foretag/panel"
+                  className="text-sm text-neutral-500 transition-colors hover:text-neutral-900"
+                >
                   Servicepanel
                 </Link>
-                <span className="text-sm text-blue-200">{company.name}</span>
+                <span className="hidden text-sm text-neutral-400 md:block">
+                  {company.name}
+                </span>
                 <LogoutButton />
               </>
             ) : user ? (
               <>
-                <Link href="/mina-batar" className="text-sm hover:underline">
+                <Link
+                  href="/mina-batar"
+                  className="text-sm text-neutral-500 transition-colors hover:text-neutral-900"
+                >
                   Mina båtar
                 </Link>
-                <span className="text-sm text-blue-200">{user.name}</span>
+                <span className="hidden text-sm text-neutral-400 md:block">
+                  {user.name}
+                </span>
                 <LogoutButton />
               </>
             ) : (
               <>
-                <Link href="/logga-in" className="text-sm hover:underline">
+                <Link
+                  href="/logga-in"
+                  className="text-sm text-neutral-500 transition-colors hover:text-neutral-900"
+                >
                   Logga in
                 </Link>
                 <Link
                   href="/registrera"
-                  className="rounded-lg bg-white px-3 py-1.5 text-sm font-medium text-blue-950 hover:bg-blue-100"
+                  className="rounded-full bg-neutral-900 px-4 py-1.5 text-sm font-medium text-white transition-colors hover:bg-neutral-700"
                 >
                   Skapa konto
                 </Link>
@@ -63,13 +85,16 @@ export default function RootLayout({
             )}
           </nav>
         </header>
-        <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
+        <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-12">
           {children}
         </main>
-        <footer className="border-t border-slate-200 bg-white">
-          <div className="mx-auto max-w-5xl px-4 py-6 text-sm text-slate-500">
-            SeaLog – digital servicebok med NFC för inom- och utombordsbåtar.
-            Historiken är append-only och kryptografiskt verifierbar.
+        <footer className="border-t border-neutral-200">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-6 py-8 text-xs text-neutral-400">
+            <span>© {new Date().getFullYear()} SeaLog</span>
+            <span>
+              Digital servicebok för båtar. Append-only, kryptografiskt
+              verifierbar.
+            </span>
           </div>
         </footer>
       </body>

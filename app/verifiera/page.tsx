@@ -41,8 +41,8 @@ function VerifyContent() {
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold">Verifiera servicehistorik</h1>
-        <p className="mt-1 text-sm text-slate-600">
+        <h1 className="text-3xl font-semibold tracking-tight">Verifiera servicehistorik</h1>
+        <p className="mt-1 text-sm text-neutral-600">
           För försäkringsbolag, köpare och besiktningsmän. Ange båtens tag-ID så
           räknas hela hash-kedjan om och alla företagssignaturer kontrolleras.
         </p>
@@ -75,42 +75,41 @@ function VerifyContent() {
       </form>
 
       {result && (
-        <div
-          className={`card border-2 ${
-            result.intact ? "border-green-500" : "border-red-500"
-          }`}
-        >
-          <h2 className="text-lg font-semibold">
-            ⛵ {result.boat.name} – {result.boat.model}
+        <div className="card">
+          <p className="eyebrow">Verifieringsresultat</p>
+          <h2 className="mt-2 text-lg font-semibold tracking-tight">
+            {result.boat.name} – {result.boat.model}
           </h2>
           {result.intact ? (
-            <p className="mt-3 flex items-center gap-2 text-green-700">
-              <span className="text-2xl">✓</span>
-              <span>
-                <strong>Historiken är intakt och ej manipulerad.</strong> Alla{" "}
-                {result.totalEntries} poster ligger i obruten kedja och{" "}
+            <div className="mt-4 flex items-start gap-3">
+              <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-emerald-600" />
+              <p className="text-sm leading-relaxed text-neutral-700">
+                <strong className="font-semibold text-emerald-700">
+                  Historiken är intakt och ej manipulerad.
+                </strong>{" "}
+                Alla {result.totalEntries} poster ligger i obruten kedja och{" "}
                 {result.verifiedEntries} är signerade av auktoriserade företag.
-              </span>
-            </p>
-          ) : (
-            <div className="mt-3 text-red-700">
-              <p className="flex items-center gap-2">
-                <span className="text-2xl">⚠</span>
-                <strong>
-                  Varning: historiken klarar inte verifiering. Lita inte på
-                  denna servicebok.
-                </strong>
               </p>
-              <ul className="mt-2 list-disc pl-6 text-sm">
-                {result.problems.map((p, i) => (
-                  <li key={i}>
-                    Post #{p.entryId}: {p.problem}
-                  </li>
-                ))}
-              </ul>
+            </div>
+          ) : (
+            <div className="mt-4 flex items-start gap-3">
+              <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-red-600" />
+              <div className="text-sm leading-relaxed text-neutral-700">
+                <strong className="font-semibold text-red-600">
+                  Historiken klarar inte verifiering. Lita inte på denna
+                  servicebok.
+                </strong>
+                <ul className="mt-2 list-disc pl-5">
+                  {result.problems.map((p, i) => (
+                    <li key={i}>
+                      Post #{p.entryId}: {p.problem}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           )}
-          <p className="mt-4 text-xs text-slate-500">
+          <p className="mt-6 border-t border-neutral-200 pt-4 text-xs leading-relaxed text-neutral-400">
             Verifieringen räknar om SHA-256-hashkedjan för samtliga poster och
             kontrollerar HMAC-signaturen för varje verifierad servicepost mot
             det utförande företagets nyckel.

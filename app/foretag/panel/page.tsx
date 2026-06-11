@@ -11,8 +11,8 @@ export default function CompanyPanelPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold">Servicepanel</h1>
-        <p className="mt-1 text-sm text-slate-600">
+        <h1 className="text-3xl font-semibold tracking-tight">Servicepanel</h1>
+        <p className="mt-1 text-sm text-neutral-600">
           Inloggad som <strong>{company.name}</strong> (org.nr {company.org_nr}).
           Poster ni skapar signeras automatiskt med er nyckel och blir
           permanenta.

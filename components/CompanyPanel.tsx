@@ -58,8 +58,8 @@ export default function CompanyPanel() {
 
       {boat && (
         <div className="card">
-          <h2 className="font-semibold">⛵ {boat.name}</h2>
-          <p className="mb-4 mt-1 text-sm text-slate-600">
+          <h2 className="font-semibold">{boat.name}</h2>
+          <p className="mb-4 mt-1 text-sm text-neutral-600">
             {boat.model}
             {boat.year ? ` (${boat.year})` : ""} ·{" "}
             {boat.engineType === "inombordare" ? "Inombordare" : "Utombordare"} ·{" "}

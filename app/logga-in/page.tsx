@@ -34,10 +34,10 @@ export default function LoginPage() {
 
   return (
     <div className="mx-auto max-w-md">
-      <h1 className="text-2xl font-bold">Logga in</h1>
-      <p className="mt-1 text-sm text-slate-600">
+      <h1 className="text-3xl font-semibold tracking-tight">Logga in</h1>
+      <p className="mt-1 text-sm text-neutral-600">
         Logga in som båtägare. Företag loggar in{" "}
-        <Link href="/foretag/logga-in" className="text-blue-800 underline">
+        <Link href="/foretag/logga-in" className="text-neutral-900 underline underline-offset-4">
           här
         </Link>
         .
@@ -65,9 +65,9 @@ export default function LoginPage() {
         <button className="btn-primary w-full" disabled={busy}>
           {busy ? "Loggar in…" : "Logga in"}
         </button>
-        <p className="text-center text-sm text-slate-600">
+        <p className="text-center text-sm text-neutral-600">
           Inget konto?{" "}
-          <Link href="/registrera" className="text-blue-800 underline">
+          <Link href="/registrera" className="text-neutral-900 underline underline-offset-4">
             Skapa konto
           </Link>
         </p>

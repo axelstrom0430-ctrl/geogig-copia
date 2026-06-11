@@ -31,8 +31,8 @@ export default function CompanyLoginPage() {
 
   return (
     <div className="mx-auto max-w-md">
-      <h1 className="text-2xl font-bold">Företagsinloggning</h1>
-      <p className="mt-1 text-sm text-slate-600">
+      <h1 className="text-3xl font-semibold tracking-tight">Företagsinloggning</h1>
+      <p className="mt-1 text-sm text-neutral-600">
         Logga in med er unika nyckel (börjar med <span className="font-mono">slk_</span>).
       </p>
       <form onSubmit={onSubmit} className="card mt-6 space-y-4">
@@ -53,9 +53,9 @@ export default function CompanyLoginPage() {
         <button className="btn-primary w-full" disabled={busy}>
           {busy ? "Loggar in…" : "Logga in"}
         </button>
-        <p className="text-center text-sm text-slate-600">
+        <p className="text-center text-sm text-neutral-600">
           Saknar ni nyckel?{" "}
-          <Link href="/foretag" className="text-blue-800 underline">
+          <Link href="/foretag" className="text-neutral-900 underline underline-offset-4">
             Ansök om auktorisering
           </Link>
         </p>

@@ -120,12 +120,12 @@ export default function EntryForm({
           />
         </div>
       </div>
-      <p className="text-xs text-slate-500">
+      <p className="text-xs text-neutral-500">
         Obs: poster kan aldrig ändras eller tas bort i efterhand. Blev något fel
         – skapa en ny post som rättar den gamla.
       </p>
       {error && <p className="text-sm text-red-600">{error}</p>}
-      {success && <p className="text-sm text-green-700">{success}</p>}
+      {success && <p className="text-sm text-emerald-700">{success}</p>}
       <button className="btn-primary" disabled={busy}>
         {busy
           ? "Sparar…"

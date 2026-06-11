@@ -32,8 +32,8 @@ export default function ApproveCompanyButton({
 
   if (key) {
     return (
-      <div className="w-full rounded-lg border border-amber-300 bg-amber-50 p-4">
-        <p className="text-sm font-semibold text-amber-900">
+      <div className="w-full rounded-lg border border-neutral-300 bg-neutral-50 p-4">
+        <p className="text-sm font-semibold text-neutral-900">
           Företaget är godkänt. Nyckeln nedan visas BARA EN GÅNG – kopiera och
           skicka den säkert till företaget:
         </p>
